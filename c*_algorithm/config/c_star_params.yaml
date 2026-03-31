@@ -1,0 +1,17 @@
+c_star_node:
+  ros__parameters:
+    use_sim_time: true
+    sampling_resolution_w: 0.60
+    coverage_radius_rc: 0.30
+    detection_radius_rd: 3.0
+    sweep_direction_x: 0.0
+    sweep_direction_y: 1.0
+    navigation_timeout: 45.0
+    waypoint_tolerance: 0.2
+    free_threshold: 50
+    autostart: true
+    autostart_delay: 5.0
+    collision_accel_threshold: 20.0
+    covariance_threshold: 0.15
+    relocalization_timeout: 10.0
+    relocalization_converge_count: 3

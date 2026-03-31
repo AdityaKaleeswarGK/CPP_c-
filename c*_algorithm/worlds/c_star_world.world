@@ -1,0 +1,152 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="c_star_world">
+
+    <!-- Physics -->
+    <physics type="ode">
+      <real_time_update_rate>1000.0</real_time_update_rate>
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1</real_time_factor>
+    </physics>
+
+    <include><uri>model://sun</uri></include>
+    <include><uri>model://ground_plane</uri></include>
+
+    <scene>
+      <ambient>0.4 0.4 0.4 1</ambient>
+      <background>0.7 0.7 0.7 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>0 0 18 0 1.5707 0</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+
+    <!-- ==================== OUTER WALLS (8m x 8m arena) ==================== -->
+    <!-- North wall -->
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0 4 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>8.3 0.15 1.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>8.3 0.15 1.0</size></box></geometry>
+          <material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.65 0.65 0.65 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- South wall -->
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0 -4 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>8.3 0.15 1.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>8.3 0.15 1.0</size></box></geometry>
+          <material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.65 0.65 0.65 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- East wall -->
+    <model name="wall_east">
+      <static>true</static>
+      <pose>4 0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.15 8 1.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.15 8 1.0</size></box></geometry>
+          <material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.65 0.65 0.65 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- West wall -->
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-4 0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.15 8 1.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.15 8 1.0</size></box></geometry>
+          <material><ambient>0.55 0.55 0.55 1</ambient><diffuse>0.65 0.65 0.65 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ==================== INTERIOR OBSTACLES ==================== -->
+
+    <!-- L-shaped wall: horizontal segment (creates corridor + dead-end pocket) -->
+    <model name="l_wall_h">
+      <static>true</static>
+      <pose>-1.0 1.0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>4.0 0.15 1.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>4.0 0.15 1.0</size></box></geometry>
+          <material><ambient>0.45 0.35 0.25 1</ambient><diffuse>0.55 0.45 0.35 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- L-shaped wall: vertical segment -->
+    <model name="l_wall_v">
+      <static>true</static>
+      <pose>1.0 2.5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.15 3.0 1.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.15 3.0 1.0</size></box></geometry>
+          <material><ambient>0.45 0.35 0.25 1</ambient><diffuse>0.55 0.45 0.35 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Free-standing rectangular obstacle (creates coverage hole opportunity) -->
+    <model name="rect_obstacle">
+      <static>true</static>
+      <pose>-2.0 -1.5 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>1.2 0.8 0.8</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>1.2 0.8 0.8</size></box></geometry>
+          <material><ambient>0.7 0.2 0.2 1</ambient><diffuse>0.85 0.3 0.3 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Cylindrical obstacle (tests curved obstacle handling) -->
+    <model name="cyl_obstacle">
+      <static>true</static>
+      <pose>2.5 -2.0 0.4 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><cylinder><radius>0.4</radius><length>0.8</length></cylinder></geometry></collision>
+        <visual name="visual"><geometry><cylinder><radius>0.4</radius><length>0.8</length></cylinder></geometry>
+          <material><ambient>0.2 0.6 0.2 1</ambient><diffuse>0.3 0.75 0.3 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Small box obstacle in the corridor area -->
+    <model name="small_box">
+      <static>true</static>
+      <pose>-2.5 2.5 0.25 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.5 0.5 0.5</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.5 0.5 0.5</size></box></geometry>
+          <material><ambient>0.2 0.2 0.7 1</ambient><diffuse>0.3 0.3 0.85 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Another obstacle to create interesting coverage patterns -->
+    <model name="wall_segment">
+      <static>true</static>
+      <pose>2.5 0.5 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision"><geometry><box><size>0.15 2.0 1.0</size></box></geometry></collision>
+        <visual name="visual"><geometry><box><size>0.15 2.0 1.0</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>
